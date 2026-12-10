@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Downloaded / generated data (keep only the license record)
+data/*
+!data/SOURCES.md
+!data/.gitkeep
+
+# Model weights and training runs
+checkpoints/*
+!checkpoints/.gitkeep
+runs/
+*.pt
+*.pth
+
+# Demo temp files / Gradio cache
+.gradio/
+flagged/

@@ -1,0 +1,16 @@
+# Core (model + data utilities)
+torch>=2.2
+torchvision>=0.17
+numpy
+pillow
+matplotlib
+pycocotools
+
+# Demo
+gradio>=4.0
+
+# Dev / notebooks / tests
+pytest
+jupyter
+ipykernel
+nbformat
