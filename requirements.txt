@@ -14,3 +14,8 @@ pytest
 jupyter
 ipykernel
 nbformat
+
+# Optional: UNVERIFIED pre-labelling of archive pages (scripts/prelabel.py)
+segment-anything
+transformers
+opencv-python-headless

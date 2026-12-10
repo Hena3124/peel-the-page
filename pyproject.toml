@@ -21,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 demo = ["gradio>=4.0"]
+prelabel = ["segment-anything", "transformers", "opencv-python-headless"]
 dev = ["pytest", "jupyter", "ipykernel", "nbformat"]
 
 [tool.setuptools.packages.find]
