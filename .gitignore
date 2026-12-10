@@ -15,6 +15,10 @@ venv/
 # Downloaded / generated data (keep only the license record)
 data/*
 !data/SOURCES.md
+!data/real_archive/
+data/real_archive/*
+!data/real_archive/manifest.csv
+!data/real_archive/prelabels_coco.json
 !data/.gitkeep
 
 # Model weights and training runs
