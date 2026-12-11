@@ -19,6 +19,13 @@ data/*
 data/real_archive/*
 !data/real_archive/manifest.csv
 !data/real_archive/prelabels_coco.json
+!data/real_modern/
+data/real_modern/*
+!data/real_modern/manifest.csv
+!data/real_modern/prelabels_coco.json
+!data/raw/
+data/raw/*
+!data/raw/assets_manifest.csv
 !data/.gitkeep
 
 # Model weights and training runs

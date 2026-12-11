@@ -45,17 +45,11 @@ QUICKDRAW_SOURCE = "https://github.com/googlecreativelab/quickdraw-dataset"
 
 # Doodle-like categories that show up in journals and scrapbooks.
 DEFAULT_QUICKDRAW_CATEGORIES = [
-    "flower",
-    "star",
-    "butterfly",
-    "cloud",
-    "sun",
-    "moon",
-    "rainbow",
-    "smiley face",
-    "envelope",
-    "birthday cake",
-]
+    "flower", "star", "butterfly", "cloud", "sun", "moon", "rainbow", "smiley face", "envelope",
+    "birthday cake", "leaf", "ice cream", "umbrella", "camera", "airplane", "key", "lightning",
+    "crown", "hot air balloon", "bird", "cat", "fish", "palm tree", "strawberry", "bicycle",
+    "lollipop", "book", "pencil", "mushroom", "snowflake", "diamond",
+]  # note: Quick, Draw! has no "heart" or "kite" category (404)
 
 # Public-domain scrapbook samples found during the project research
 # (local copies in /workspace/proj-ideas/scrap1.jpg and scrap2.jpg were matched
@@ -271,9 +265,12 @@ def write_sources_md(records: list[DownloadRecord], path: Path, data_root: Path)
         "",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
-    preserved = _extract_marked_block(path.read_text(), ARCHIVE_START, ARCHIVE_END) if path.exists() else None
-    if preserved:
-        lines += ["", preserved, ""]
+    if path.exists():
+        previous = path.read_text()
+        for start, end in PRESERVED_BLOCKS:  # keep archive / modern / asset blocks written by other scripts
+            block = _extract_marked_block(previous, start, end)
+            if block:
+                lines += ["", block, ""]
     path.write_text("\n".join(lines))
 
 
@@ -283,6 +280,11 @@ def write_sources_md(records: list[DownloadRecord], path: Path, data_root: Path)
 
 ARCHIVE_START = "<!-- ARCHIVE:START -->"
 ARCHIVE_END = "<!-- ARCHIVE:END -->"
+MODERN_START = "<!-- MODERN:START -->"
+MODERN_END = "<!-- MODERN:END -->"
+ASSETS_START = "<!-- ASSETS:START -->"
+ASSETS_END = "<!-- ASSETS:END -->"
+PRESERVED_BLOCKS = [(ARCHIVE_START, ARCHIVE_END), (MODERN_START, MODERN_END), (ASSETS_START, ASSETS_END)]
 
 SMITHSONIAN_API = "https://api.si.edu/openaccess/api/v1.0/search"
 SMITHSONIAN_IDS = "https://ids.si.edu/ids/deliveryService"

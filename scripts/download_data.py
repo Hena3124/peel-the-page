@@ -46,7 +46,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data-dir", type=Path, default=ROOT / "data", help="where to put downloads")
     p.add_argument("--qd-categories", nargs="+", default=DEFAULT_QUICKDRAW_CATEGORIES)
-    p.add_argument("--qd-per-category", type=int, default=200, help="drawings per Quick, Draw! category")
+    p.add_argument("--qd-per-category", type=int, default=300, help="drawings per Quick, Draw! category")
     p.add_argument("--commons-titles", nargs="+", default=DEFAULT_COMMONS_TITLES)
     p.add_argument("--commons-width", type=int, default=1280, help="thumbnail width to download (0 = original)")
     p.add_argument("--skip-quickdraw", action="store_true")
