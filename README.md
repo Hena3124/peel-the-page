@@ -6,11 +6,20 @@ Instance segmentation for physical scrapbook and journal pages.
 
 Top row: four public-domain archive pages. Bottom row: the same pages with zero-shot SAM + CLIP pre-labels, before any training. These pre-labels are unverified and are not model results.
 
-## Overview
+## Why this exists
 
-A scrapbook or journal page is a collage of handwriting, doodles, photos, stickers, washi tape and printed ephemera. The goal is a model that, given a photo of a page, predicts an instance mask and a class for each piece.
+When you scan or photograph a physical journal, family album, or historical scrapbook, you end up with a flat image where everything is stuck together. Separating a page back into its pieces makes those scans actually usable:
 
-The question is how far synthetic data can go. Labelled real pages are slow to collect, while synthetic pages can be generated with exact masks by pasting pieces onto paper backgrounds. The plan is to train on synthetic pages, then add 0, 10, 25 and 50 real labelled pages, and compare mask mAP on a held-out set of real pages.
+- **Personal journals and family albums:** pull out individual photos without manual cropping, run handwriting OCR only on the written sections, or lift stickers and doodles into a digital notebook.
+- **Museums and libraries:** catalog archival scrapbooks by content type (clippings, photographs, handwritten notes) instead of storing them as unsearchable full-page scans.
+
+Existing tools only cover narrow parts of this problem. Photo-album splitters crop rectangular prints off flatbed scans, and archival document layout models focus on structured text blocks and tables. General zero-shot models (like SAM + CLIP, shown in the bottom row above) struggle when handwriting, tape, stickers, and overlapping photos share the same page.
+
+## What I'm trying to do
+
+I'm building an instance-segmentation model that takes a photo of a physical scrapbook or journal page and outputs a mask and class label for every element on it across six categories: handwriting, doodles, photos, stickers, washi tape, and printed ephemera.
+
+Because no labeled dataset exists for mixed-media scrapbook pages, the core ML question is **how far synthetic data can go**. Synthetic pages can be composited with exact pixel masks from open asset pools, while real pages are slow to annotate by hand. The goal is to train on synthetic pages first, then fine-tune with 0, 10, 25, and 50 real labeled pages to measure how much real data is needed to close the sim-to-real gap on a held-out real test set — and wrap the trained model in a simple Gradio demo.
 
 ## Classes
 
