@@ -6,7 +6,7 @@ Instance segmentation for physical scrapbook and journal pages.
 
 Top row: four public-domain archive pages. Bottom row: the same pages with zero-shot SAM + CLIP pre-labels, before any training. These pre-labels are unverified and are not model results.
 
-## Why this exists
+## Purpose
 
 When you scan or photograph a physical journal, family album, or historical scrapbook, you end up with a flat image where everything is stuck together. Separating a page back into its pieces makes those scans actually usable:
 
